@@ -15,6 +15,8 @@
     {% endwith %}
     <h1>ChargeFinder</h1>
 
+    <button><a href="{{ url_for('login') }}">Admin Login</a></button>
+
     <h2>Submit a Charging Station</h2>
 
     <form action="/submit" method="POST">
@@ -41,6 +43,7 @@
 
         <button type="submit">Submit Station</button>
 
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     </form><br>
 
     <hr>
@@ -60,9 +63,6 @@
     <p>No matching stations found.</p>
     {% endif %}
 
-    <a href="/admin">
-        <button>Admin Page</button>
-    </a>
 </body>
 
 </html>

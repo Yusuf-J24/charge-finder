@@ -16,5 +16,5 @@ venv/
 .DS_Store
 Thumbs.db
 
-# Ignore my personal Git workflow guide
-documentation/MY_GIT_WORKFLOW.md
+# Ignore my personal files
+Self/

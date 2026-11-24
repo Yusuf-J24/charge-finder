@@ -13,6 +13,11 @@
     <p>{{ message }}</p>
     {% endfor %}
     {% endwith %}
+    <h2>Admin Dashboard</h2>
+    <form action="/logout" method="POST">
+        <button type="submit">Logout</button>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    </form><br><br>
     <table>
         <tr>
             <th>Station Name</th>
@@ -33,10 +38,12 @@
                 <form action="/reject" method="POST">
                     <input type="hidden" name="station_id" value="{{station[0]}}">
                     <button type="submit">Reject</button>
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 </form>
                 <form action="/approve" method="POST">
                     <input type="hidden" name="station_id" value="{{station[0]}}">
                     <button type="submit">Approve</button>
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 </form>
                 {%else%}
                 No Action Required
