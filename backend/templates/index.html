@@ -19,32 +19,65 @@
 
     <h2>Submit a Charging Station</h2>
 
-    <form action="/submit" method="POST">
+
+    <form action="/submit" method="POST" enctype="multipart/form-data">
 
         <label>Station Name:</label>
-        <input type="text" name="station_name">
+        <input type="text" name="station_name" required>
 
         <br><br>
 
         <label>Area:</label>
-        <input type="text" name="area">
+        <input type="text" name="area" required>
 
         <br><br>
 
         <label>Connector Type:</label>
-        <select name="connector_type">
+        <select name="connector_type" required>
             <option value="">Select Connector</option>
             <option value="CCS2">CCS2</option>
             <option value="Type 2">Type 2</option>
             <option value="CHAdeMO">CHAdeMO</option>
         </select>
 
+
         <br><br>
 
-        <button type="submit">Submit Station</button>
+        <label>Station Location:</label>
+
+        <button type="button" onclick="getLocation()">
+            Use Current Location
+        </button>
+
+        <br><br>
+
+        <label>Latitude:</label>
+        <input type="number" name="latitude" id="latitude" step="any" required>
+
+        <br><br>
+
+        <label>Longitude:</label>
+        <input type="number" name="longitude" id="longitude" step="any" required>
+
+        <br><br>
+
+        <label>Station Photo (Required):</label>
+        <input type="file" name="station_photo" accept=".jpg,.jpeg,.png,.webp" required>
+
+        <br><br>
+
+        <label>Charger Photo (Optional):</label>
+        <input type="file" name="charger_photo" accept=".jpg,.jpeg,.png,.webp">
+
+        <br><br>
 
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-    </form><br>
+
+        <button type="submit">Submit Station</button>
+        <button type="reset">Clear Form</button>
+
+    </form>
+    <br>
 
     <hr>
     <h2>Charging Station Details</h2>
@@ -62,6 +95,36 @@
     {% else %}
     <p>No matching stations found.</p>
     {% endif %}
+
+
+    <script>
+    function getLocation() {
+
+        if (navigator.geolocation) {
+
+            navigator.geolocation.getCurrentPosition(
+                function(position) {
+
+                    document.getElementById("latitude").value =
+                        position.coords.latitude;
+
+                    document.getElementById("longitude").value =
+                        position.coords.longitude;
+
+                    alert("Location captured successfully!");
+
+                },
+
+                function(error) {
+                    alert("Unable to get location. Please enter coordinates manually.");
+                }
+            );
+
+        } else {
+            alert("Geolocation is not supported by your browser.");
+        }
+    }
+    </script>
 
 </body>
 

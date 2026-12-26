@@ -18,3 +18,7 @@ Thumbs.db
 
 # Ignore my personal files
 Self/
+
+# User-uploaded station images
+backend/static/uploads/stations/*
+!backend/static/uploads/stations/.gitkeep

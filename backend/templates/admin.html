@@ -23,6 +23,9 @@
             <th>Station Name</th>
             <th>Area</th>
             <th>Connector</th>
+            <th>Station Photo</th>
+            <th>Charger Photo</th>
+            <th>Location</th>
             <th>Status</th>
             <th>Operation</th>
         </tr>
@@ -32,6 +35,33 @@
             <td>{{station[1]}}</td>
             <td>{{station[2]}}</td>
             <td>{{station[3]}}</td>
+
+            <td>
+                {% if station[7] %}
+                <img src="{{ url_for('static', filename=station[7]) }}" width="100">
+                {% else %}
+                No Photo
+                {% endif %}
+            </td>
+
+            <td>
+                {% if station[8] %}
+                <img src="{{ url_for('static', filename=station[8]) }}" width="100">
+                {% else %}
+                Not Uploaded
+                {% endif %}
+            </td>
+
+            <td>
+                {% if station[5] and station[6] %}
+                <a href="https://www.google.com/maps?q={{ station[5] }},{{ station[6] }}" target="_blank">
+                    View Location
+                </a>
+                {% else %}
+                Location Not Available
+                {% endif %}
+            </td>
+
             <td>{{station[4]}}</td>
             <td>
                 {%if station[4]=='Pending'%}
@@ -46,14 +76,14 @@
                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 </form>
                 {%else%}
-                No Action Required
+                    No Action Required
                 {%endif%}
             </td>
         </tr>
         {%endfor%}
         {%else%}
         <tr>
-            <td colspan="5">No Stations Exist.</td>
+            <td colspan="8">No Stations Exist.</td>
         </tr>
         {%endif%}
     </table>
